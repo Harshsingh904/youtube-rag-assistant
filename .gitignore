@@ -1,0 +1,26 @@
+
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local data and generated files
+data/audio/
+data/transcripts/
+*.npz
+
+# Reference repository
+source/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube RAG Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🎥 YouTube RAG Assistant</h1>
+        <p>Ask questions. Find answers. Jump to exact moments.</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Video Section -->
+        <section class="video-section">
+
+            <h2>Lecture Video</h2>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="youtube-url"
+                    placeholder="Paste YouTube video URL..."
+                >
+
+                <button id="load-video">
+                    Load Video
+                </button>
+            </div>
+
+            <!-- Animated Arrow -->
+            <div class="animated-arrow">
+                ↓
+            </div>
+
+            <!-- Video Display -->
+            <div id="video-container">
+                <p>Your YouTube video will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Chat Section -->
+        <section class="chat-section">
+
+            <h2>Ask Your Lecture</h2>
+
+            <!-- Chat Messages -->
+            <div id="chat-box">
+
+                <div class="bot-message">
+                    Hello! Ask me anything about your lecture.
+                </div>
+
+            </div>
+
+            <!-- Question Input -->
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Ask a question..."
+                >
+
+                <button id="ask-button">
+                    Ask
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

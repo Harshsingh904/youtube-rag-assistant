@@ -1,0 +1,521 @@
+
+/* ==========================================
+   1. GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+/* ==========================================
+   3. MAIN LAYOUT
+========================================== */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+section {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+section:hover {
+    border-color: #0ea5e9;
+
+    box-shadow:
+        0 0 15px rgba(56, 189, 248, 0.12),
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+section h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* ==========================================
+   4. INPUT FIELDS
+========================================== */
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+
+    border-radius: 8px;
+    border: 1px solid #475569;
+
+    outline: none;
+    background: #0f172a;
+    color: white;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+input:focus {
+    border-color: #38bdf8;
+
+    box-shadow:
+        0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* ==========================================
+   5. BUTTONS
+========================================== */
+
+button {
+    padding: 13px 20px;
+
+    background: #0284c7;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #0ea5e9;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 20px rgba(14, 165, 233, 0.4);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   6. ANIMATED ARROW
+========================================== */
+
+.animated-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 25px 0;
+
+    font-size: 38px;
+    font-weight: bold;
+
+    color: #38bdf8;
+
+    animation: moveArrow 1s ease-in-out infinite;
+
+    text-shadow:
+        0 0 5px #38bdf8,
+        0 0 15px #0ea5e9,
+        0 0 25px #0284c7;
+}
+
+@keyframes moveArrow {
+
+    0% {
+        transform: translateY(-5px);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(12px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-5px);
+        opacity: 0.5;
+    }
+}
+
+/* ==========================================
+   7. VIDEO SECTION
+========================================== */
+
+#video-container {
+    width: 100%;
+    min-height: 250px;
+
+    margin-top: 15px;
+
+    background: #0f172a;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    color: #94a3b8;
+    text-align: center;
+}
+
+#video-container iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+}
+
+/* ==========================================
+   8. CHAT SECTION
+========================================== */
+
+#chat-box {
+    height: 350px;
+
+    overflow-y: auto;
+
+    padding: 15px;
+
+    background: #0f172a;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    scroll-behavior: smooth;
+}
+
+/* Chat scrollbar */
+
+#chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+#chat-box::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+/* ==========================================
+   9. CHAT MESSAGES
+========================================== */
+
+.bot-message,
+.user-message {
+    max-width: 90%;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    line-height: 1.6;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    align-self: flex-start;
+
+    background: #1e3a5f;
+    color: #e0f2fe;
+
+    border: 1px solid #2563eb;
+}
+
+.user-message {
+    align-self: flex-end;
+
+    background: #0369a1;
+    color: white;
+
+    animation: userMessageAppear 0.3s ease;
+}
+
+@keyframes userMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================
+   10. TIMESTAMP LINKS
+========================================== */
+
+.bot-message a {
+    color: #38bdf8;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    margin: 8px;
+
+    display: inline-block;
+
+    transition: 0.3s ease;
+}
+
+.bot-message a:hover {
+    color: #7dd3fc;
+
+    text-decoration: underline;
+
+    text-shadow:
+        0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* ==========================================
+   11. TORCHLIGHT CURSOR EFFECT
+========================================== */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 9998;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle 220px at var(--mouse-x, -500px) var(--mouse-y, -500px),
+            rgba(56, 189, 248, 0.16),
+            transparent 75%
+        );
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+body.torch-active::after {
+    opacity: 1;
+}
+
+/* ==========================================
+   12. AI ANSWER REVEAL ANIMATION
+========================================== */
+
+.bot-message.result-reveal {
+
+    position: relative;
+    overflow: hidden;
+
+    border-color: #38bdf8;
+
+    animation: answerReveal 0.8s ease-out both;
+
+    box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.25),
+        0 0 25px rgba(56, 189, 248, 0.12);
+}
+
+/* Answer entrance */
+
+@keyframes answerReveal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(0.97);
+
+        box-shadow: 0 0 0 transparent;
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            translateY(-3px)
+            scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* Moving light sweep */
+
+.bot-message.result-reveal::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(56, 189, 248, 0.15),
+        transparent
+    );
+
+    animation: answerSweep 1.2s ease-out 0.2s;
+}
+
+@keyframes answerSweep {
+
+    from {
+        left: -120%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+/* ==========================================
+   13. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 850px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #video-container iframe {
+        height: 220px;
+    }
+
+    #chat-box {
+        height: 300px;
+    }
+
+}
+
+/* ==========================================
+   14. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animated-arrow,
+    .user-message,
+    .bot-message.result-reveal {
+        animation: none;
+    }
+
+    body::after {
+        transition: none;
+    }
+
+}
