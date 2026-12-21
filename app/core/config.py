@@ -23,12 +23,15 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 
 # Embedding configuration
-# Embedding configuration
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIMENSION = 384
 
 # Storage paths
-DATA_DIR = BASE_DIR / "data"
+if os.getenv("VERCEL"):
+    DATA_DIR = Path("/tmp/data")
+else:
+    DATA_DIR = BASE_DIR / "data"
+
 TRANSCRIPTS_DIR = DATA_DIR / "transcripts"
 
 # Create required directories
