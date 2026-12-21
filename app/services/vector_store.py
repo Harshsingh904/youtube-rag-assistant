@@ -1,12 +1,12 @@
+
 from uuid import uuid4
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 
 from app.core.config import QDRANT_URL, QDRANT_API_KEY
-from qdrant_client.models import SearchParams
 
-COLLECTION_NAME = "youtube_transcripts"
+COLLECTION_NAME = "youtube_transcripts_gemini"
 VECTOR_SIZE = 384
 
 
@@ -66,7 +66,7 @@ def upload_chunks(chunks, embeddings):
         points.append(
             PointStruct(
                 id=str(uuid4()),
-                vector=embedding.tolist(),
+                vector=list(embedding),
                 payload={
                     "chunk_id": chunk.chunk_id,
                     "video_id": chunk.video_id,
@@ -98,6 +98,7 @@ def verify_collection():
     print("Stored points:", info.points_count)
     print("Vector size:", info.config.params.vectors.size)
 
+
 def search_chunks(query_embedding, limit=5):
     """Find the most relevant transcript chunks."""
 
@@ -105,7 +106,7 @@ def search_chunks(query_embedding, limit=5):
 
     results = client.query_points(
         collection_name=COLLECTION_NAME,
-        query=query_embedding.tolist(),
+        query=list(query_embedding),
         limit=limit,
         with_payload=True
     ).points

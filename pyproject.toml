@@ -1,25 +1,30 @@
+
 [project]
 name = "revdemo"
 version = "0.1.0"
-description = "Add your description here"
+description = "YouTube RAG Assistant"
 readme = "README.md"
 authors = [
     { name = "Harsh Raj", email = "hardieeharsh1212144@gmail.com" }
 ]
 requires-python = ">=3.12"
+
 dependencies = [
-    "fastapi>=0.168.3",
+    "fastapi>=0.115.0",
+    "google-genai>=1.0.0",
+    "groq>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "qdrant-client>=1.12.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+ingestion = [
     "faster-whisper>=1.2.1",
-    "google-genai>=3.12.0",
-    "groq>=1.7.0",
-    "pydantic>=2.14.4",
-    "python-dotenv>=1.2.4",
-    "qdrant-client>=1.20.1",
-    "rich>=15.0.0",
-    "sentence-transformers>=6.3.0",
-    "typer>=0.29.5",
-    "uvicorn[standard]>=0.58.0",
     "yt-dlp>=2026.12.12",
+    "rich>=13.0.0",
+    "typer>=0.12.0",
 ]
 
 [project.scripts]
@@ -28,5 +33,6 @@ revdemo = "revdemo:main"
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
+
 [tool.vercel]
 entrypoint = "app.api.main:app"

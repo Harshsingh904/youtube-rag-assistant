@@ -1,27 +1,47 @@
-from sentence_transformers import SentenceTransformer
 
+import os
+from google import genai
 from app.models.chunk import Chunk
-from app.core.config import EMBEDDING_MODEL
 
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
-# Load embedding model
-model = SentenceTransformer(EMBEDDING_MODEL)
+EMBEDDING_MODEL = "gemini-embedding-001"
+VECTOR_DIMENSION = 384
 
 
 def generate_embeddings(chunks: list[Chunk]):
-    """
-    Convert transcript chunks into numerical vectors.
-    """
+    """Generate transcript embeddings using Gemini."""
 
     if not chunks:
         return []
 
     texts = [chunk.text for chunk in chunks]
 
-    embeddings = model.encode(
-        texts,
-        convert_to_numpy=True,
-        show_progress_bar=True
+    response = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=texts,
+        config={
+            "output_dimensionality": VECTOR_DIMENSION
+        }
     )
 
-    return embeddings
+    return [
+        embedding.values
+        for embedding in response.embeddings
+    ]
+
+
+def generate_query_embedding(question: str):
+    """Generate an embedding for a user question."""
+
+    response = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=question,
+        config={
+            "output_dimensionality": VECTOR_DIMENSION
+        }
+    )
+
+    return response.embeddings[0].values

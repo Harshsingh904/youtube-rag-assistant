@@ -1,4 +1,5 @@
-from app.rag.embeddings import model
+
+from app.rag.embeddings import generate_query_embedding
 from app.services.vector_store import search_chunks
 from app.rag.generation import generate_answer
 
@@ -6,9 +7,9 @@ from app.rag.generation import generate_answer
 def ask_question(question: str, limit: int = 5):
     """
     Complete RAG pipeline:
-    1. Convert question into embedding
-    2. Retrieve relevant chunks
-    3. Generate an answer using Groq
+    1. Generate question embedding using Gemini
+    2. Retrieve relevant chunks from Qdrant
+    3. Generate answer using Groq
     """
 
     if not question.strip():
@@ -16,10 +17,7 @@ def ask_question(question: str, limit: int = 5):
 
     print("Generating question embedding...")
 
-    query_embedding = model.encode(
-        question,
-        convert_to_numpy=True
-    )
+    query_embedding = generate_query_embedding(question)
 
     print("Searching Qdrant...")
 

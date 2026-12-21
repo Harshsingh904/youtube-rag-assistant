@@ -23,10 +23,9 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 
 # Embedding configuration
-EMBEDDING_MODEL = os.getenv(
-    "EMBEDDING_MODEL",
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
+# Embedding configuration
+EMBEDDING_MODEL = "gemini-embedding-001"
+EMBEDDING_DIMENSION = 384
 
 # Storage paths
 DATA_DIR = BASE_DIR / "data"
