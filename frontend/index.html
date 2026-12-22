@@ -4,78 +4,412 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080912">
 
-    <title>YouTube RAG Assistant</title>
+    <title>NEXUS — Video Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>🎥 YouTube RAG Assistant</h1>
-        <p>Ask questions. Find answers. Jump to exact moments.</p>
+    <canvas id="space-canvas"></canvas>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <header class="topbar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">
+                <i></i><i></i><i></i>
+            </span>
+            <span>NEXUS<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav>
+            <a href="#workspace">Workspace</a>
+            <a href="#library">Knowledge Base</a>
+        </nav>
+
+        <div class="top-right">
+            <span class="system-status">
+                <b></b> SYSTEM ONLINE
+            </span>
+
+            <a class="github-link"
+               href="https://github.com/Harshsingh904/youtube-rag-assistant"
+               target="_blank">
+                VIEW SOURCE ↗
+            </a>
+        </div>
+
     </header>
 
-    <!-- Main Content -->
     <main>
 
-        <!-- Video Section -->
-        <section class="video-section">
+        <!-- HERO SECTION -->
+        <section class="hero">
 
-            <h2>Lecture Video</h2>
+            <div class="hero-copy">
 
-            <div class="input-group">
-                <input
-                    type="text"
-                    id="youtube-url"
-                    placeholder="Paste YouTube video URL..."
-                >
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    YOUR PERSONAL VIDEO INTELLIGENCE ENGINE
+                </div>
 
-                <button id="load-video">
-                    Load Video
-                </button>
-            </div>
+                <h1>
+                    Knowledge has<br>
+                    a <span class="gradient-text">timecode.</span>
+                </h1>
 
-            <!-- Animated Arrow -->
-            <div class="animated-arrow">
-                ↓
-            </div>
+                <p class="hero-sub">
+                    Turn long-form YouTube lectures into a searchable
+                    knowledge base. Ask naturally. Get grounded answers.
+                    Jump straight to the moment that matters.
+                </p>
 
-            <!-- Video Display -->
-            <div id="video-container">
-                <p>Your YouTube video will appear here.</p>
-            </div>
+                <div class="hero-actions">
 
-        </section>
+                    <a class="primary-cta" href="#workspace">
+                        Enter workspace <span>↘</span>
+                    </a>
 
+                    <span class="hero-note">
+                        POWERED BY GEMINI · QDRANT · GROQ
+                    </span>
 
-        <!-- Chat Section -->
-        <section class="chat-section">
-
-            <h2>Ask Your Lecture</h2>
-
-            <!-- Chat Messages -->
-            <div id="chat-box">
-
-                <div class="bot-message">
-                    Hello! Ask me anything about your lecture.
                 </div>
 
             </div>
 
-            <!-- Question Input -->
-            <div class="input-group">
+            <!-- 3D ORB -->
+            <div class="orb-stage">
 
-                <input
-                    type="text"
-                    id="question-input"
-                    placeholder="Ask a question..."
+                <div class="orb-ring ring-a"></div>
+                <div class="orb-ring ring-b"></div>
+                <div class="orb-ring ring-c"></div>
+
+                <div class="orb-core">
+                    <div class="orb-shine"></div>
+                    <div class="orb-cross"></div>
+                </div>
+
+                <div class="orb-label label-top">
+                    NEURAL SEARCH <span>01</span>
+                </div>
+
+                <div class="orb-label label-bottom">
+                    CONTEXT AWARE <span>02</span>
+                </div>
+
+                <div class="orb-coordinate">
+                    AI · VIDEO · KNOWLEDGE
+                </div>
+
+            </div>
+
+            <div class="hero-index">
+                <span>01 / 03</span>
+                <span>VIDEO → CONTEXT → ANSWER</span>
+            </div>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="metrics">
+
+            <div>
+                <strong>01</strong>
+                <span>INGEST ANY LECTURE</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>SEMANTIC RETRIEVAL</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>GROUNDED ANSWERS</span>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <span>CLICKABLE TIMECODES</span>
+            </div>
+
+        </section>
+
+        <!-- WORKSPACE -->
+        <section class="workspace-section" id="workspace">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        THE INTELLIGENCE STUDIO
+                    </div>
+
+                    <h2>
+                        Enter the <span class="gradient-text">workspace.</span>
+                    </h2>
+                </div>
+
+                <div class="live-pill">
+                    <b></b> LIVE SESSION
+                </div>
+
+            </div>
+
+            <div class="workspace-grid">
+
+                <!-- VIDEO PANEL -->
+                <section class="panel video-panel">
+
+                    <div class="panel-top">
+
+                        <div>
+                            <span class="panel-kicker">01 / SOURCE</span>
+                            <h3>Video intelligence</h3>
+                        </div>
+
+                        <span class="panel-icon">↗</span>
+
+                    </div>
+
+                    <label class="field-label" for="youtube-url">
+                        YOUTUBE SOURCE URL
+                    </label>
+
+                    <div class="url-row">
+
+                        <input
+                            type="url"
+                            id="youtube-url"
+                            placeholder="Paste a YouTube link..."
+                        >
+
+                        <button id="load-video" class="icon-button">
+                            ↗
+                        </button>
+
+                    </div>
+
+                    <div class="action-row">
+
+                        <button id="ingest-video" class="secondary-button">
+                            ＋ Ingest to knowledge base
+                        </button>
+
+                        <span id="ingest-status" class="micro-status">
+                            READY TO CONNECT
+                        </span>
+
+                    </div>
+
+                    <div id="video-container" class="video-frame">
+
+                        <div class="video-placeholder">
+
+                            <div class="play-symbol">▶</div>
+
+                            <span>YOUR NEXT IDEA STARTS HERE</span>
+
+                            <small>
+                                Load a video or choose one from your library
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="video-meta">
+                        <span class="meta-dot"></span>
+                        <span id="video-label">NO VIDEO SELECTED</span>
+                    </div>
+
+                </section>
+
+                <!-- CHAT PANEL -->
+                <section class="panel chat-panel">
+
+                    <div class="panel-top">
+
+                        <div>
+                            <span class="panel-kicker">02 / INTELLIGENCE</span>
+                            <h3>Ask your knowledge base</h3>
+                        </div>
+
+                        <span class="ai-chip">
+                            <span></span> AI ACTIVE
+                        </span>
+
+                    </div>
+
+                    <label class="field-label" for="video-select">
+                        RETRIEVAL SCOPE
+                    </label>
+
+                    <div class="select-wrap">
+
+                        <select id="video-select">
+
+                            <option value="">All indexed videos</option>
+
+                            <option value="aircAruvnKk">
+                                Chapter 01 · Neural Networks
+                            </option>
+
+                            <option value="IHZwWFHWa-w">
+                                Chapter 02 · Gradient Descent
+                            </option>
+
+                        </select>
+
+                        <span>⌄</span>
+
+                    </div>
+
+                    <div id="chat-box" class="chat-feed">
+
+                        <div class="assistant-intro">
+
+                            <div class="assistant-avatar">N</div>
+
+                            <div>
+
+                                <span class="message-tag">
+                                    NEXUS INTELLIGENCE
+                                </span>
+
+                                <p>
+                                    Your lectures are more than videos.
+                                    They're a knowledge base. Ask a question
+                                    to find the exact explanation.
+                                </p>
+
+                                <div class="suggestions">
+
+                                    <button class="suggestion">
+                                        How does a neural network learn?
+                                    </button>
+
+                                    <button class="suggestion">
+                                        Explain gradient descent
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="composer">
+
+                        <input
+                            id="question-input"
+                            type="text"
+                            placeholder="Ask something worth understanding..."
+                        >
+
+                        <button id="ask-button" class="send-button">
+                            ↑
+                        </button>
+
+                    </div>
+
+                    <div class="composer-foot">
+                        <span>↵ ENTER TO SEND</span>
+                        <span>GROUNDED IN YOUR SOURCES</span>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- VIDEO LIBRARY -->
+        <section class="library-section" id="library">
+
+            <div class="section-heading compact">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        INDEXED KNOWLEDGE
+                    </div>
+
+                    <h2>
+                        Your lecture <span class="gradient-text">library.</span>
+                    </h2>
+                </div>
+
+                <span class="library-count">
+                    02 SOURCES · 84 CHUNKS
+                </span>
+
+            </div>
+
+            <div class="library-grid">
+
+                <button
+                    class="library-card"
+                    data-video="aircAruvnKk"
+                    data-url="https://www.youtube.com/watch?v=aircAruvnKk"
                 >
 
-                <button id="ask-button">
-                    Ask
+                    <span class="card-number">01</span>
+                    <span class="card-play">▶</span>
+
+                    <span class="card-category">
+                        DEEP LEARNING · CHAPTER 01
+                    </span>
+
+                    <strong>
+                        But what is a neural network?
+                    </strong>
+
+                    <span class="card-bottom">
+                        3BLUE1BROWN
+                        <span>41 CHUNKS ↗</span>
+                    </span>
+
+                </button>
+
+                <button
+                    class="library-card"
+                    data-video="IHZwWFHWa-w"
+                    data-url="https://www.youtube.com/watch?v=IHZwWFHWa-w"
+                >
+
+                    <span class="card-number">02</span>
+                    <span class="card-play">▶</span>
+
+                    <span class="card-category">
+                        DEEP LEARNING · CHAPTER 02
+                    </span>
+
+                    <strong>
+                        Gradient descent, how neural networks learn
+                    </strong>
+
+                    <span class="card-bottom">
+                        3BLUE1BROWN
+                        <span>43 CHUNKS ↗</span>
+                    </span>
+
                 </button>
 
             </div>
@@ -84,7 +418,25 @@
 
     </main>
 
-    <!-- JavaScript -->
+    <!-- FOOTER -->
+    <footer>
+
+        <a class="brand footer-brand" href="#">
+            <span class="brand-mark">
+                <i></i><i></i><i></i>
+            </span>
+            <span>NEXUS<span class="brand-dot">.</span></span>
+        </a>
+
+        <span>BUILT TO MAKE KNOWLEDGE NAVIGABLE.</span>
+
+        <span>GEMINI × QDRANT × GROQ</span>
+
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.0/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
     <script src="script.js"></script>
 
 </body>
