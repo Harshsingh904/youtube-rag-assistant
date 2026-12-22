@@ -1,9 +1,17 @@
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.rag.retrieval import ask_question
+
+
+# Project directories
+BASE_DIR = Path(__file__).resolve().parents[2]
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 
 # Create FastAPI application
@@ -29,26 +37,15 @@ class QuestionRequest(BaseModel):
     question: str
 
 
-# Home endpoint
-@app.get("/")
-def home():
-    return {
-        "message": "YouTube RAG Assistant API is running!"
-    }
-
-
 # Health check endpoint
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
 
 
 # Ask question endpoint
 @app.post("/ask")
 def ask(request: QuestionRequest):
-
     result = ask_question(request.question)
 
     return {
@@ -56,3 +53,11 @@ def ask(request: QuestionRequest):
         "answer": result["answer"],
         "sources": result["sources"]
     }
+
+
+# Serve frontend (keep this LAST)
+app.mount(
+    "/",
+    StaticFiles(directory=str(FRONTEND_DIR), html=True),
+    name="frontend"
+)
