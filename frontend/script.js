@@ -552,47 +552,45 @@ const torch = document.querySelector(".torch-cursor");
 
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
-
 let torchX = mouseX;
 let torchY = mouseY;
 
 if (torch) {
-    document.addEventListener("mousemove", event => {
+    // Use pointer events so mouse and pen movement are tracked consistently.
+    window.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+
         mouseX = event.clientX;
         mouseY = event.clientY;
 
-        document.documentElement.style.setProperty(
-            "--torch-x",
-            `${mouseX}px`
-        );
+        // Move both spotlight layers through the shared CSS variables.
+        document.documentElement.style.setProperty("--torch-x", `${mouseX}px`);
+        document.documentElement.style.setProperty("--torch-y", `${mouseY}px`);
+    }, { passive: true });
 
-        document.documentElement.style.setProperty(
-            "--torch-y",
-            `${mouseY}px`
-        );
-    });
-
+    // Smoothly follow the pointer while preserving the cursor's center point.
     function animateTorch() {
-        torchX += (mouseX - torchX) * 0.16;
-        torchY += (mouseY - torchY) * 0.16;
+        torchX += (mouseX - torchX) * 0.2;
+        torchY += (mouseY - torchY) * 0.2;
 
         torch.style.transform =
-            `translate3d(${torchX}px, ${torchY}px, 0)`;
+            `translate3d(${torchX}px, ${torchY}px, 0) translate(-50%, -50%)`;
 
-        requestAnimationFrame(animateTorch);
+        window.requestAnimationFrame(animateTorch);
     }
 
     animateTorch();
 
+    // Match the CSS class name so the hover enlargement works.
     document.querySelectorAll(
         "button, a, input, textarea, select, .library-card"
     ).forEach(element => {
-        element.addEventListener("mouseenter", () => {
-            torch.classList.add("torch-hover");
+        element.addEventListener("pointerenter", () => {
+            torch.classList.add("hovering");
         });
 
-        element.addEventListener("mouseleave", () => {
-            torch.classList.remove("torch-hover");
+        element.addEventListener("pointerleave", () => {
+            torch.classList.remove("hovering");
         });
     });
 }
