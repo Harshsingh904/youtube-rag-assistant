@@ -3,7 +3,7 @@
 // 1. API CONFIGURATION
 // ==========================================
 
-const API_URL = "http://127.0.0.1:8001";
+const API_URL = "https://youtube-rag-assistant-9co3.vercel.app";
 
 
 // ==========================================
