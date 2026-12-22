@@ -1317,6 +1317,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "qdrant-client" },
     { name = "uvicorn", extra = ["standard"] },
+    { name = "youtube-transcript-api" },
 ]
 
 [package.optional-dependencies]
@@ -1324,7 +1325,6 @@ ingestion = [
     { name = "faster-whisper" },
     { name = "rich" },
     { name = "typer" },
-    { name = "youtube-transcript-api" },
     { name = "yt-dlp" },
 ]
 
@@ -1340,7 +1340,7 @@ requires-dist = [
     { name = "rich", marker = "extra == 'ingestion'", specifier = ">=13.0.0" },
     { name = "typer", marker = "extra == 'ingestion'", specifier = ">=0.12.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30.0" },
-    { name = "youtube-transcript-api", marker = "extra == 'ingestion'", specifier = ">=1.2.6" },
+    { name = "youtube-transcript-api", specifier = ">=1.2.6" },
     { name = "yt-dlp", marker = "extra == 'ingestion'", specifier = ">=2026.12.12" },
 ]
 provides-extras = ["ingestion"]
