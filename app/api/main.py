@@ -1,12 +1,14 @@
 
+
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.rag.retrieval import ask_question
+from app.services.ingestion import ingest_youtube_video
 
 
 # Project directories
@@ -32,9 +34,14 @@ app.add_middleware(
 )
 
 
-# Request model
+# Request models
 class QuestionRequest(BaseModel):
     question: str
+    video_id: str | None = None
+
+
+class IngestionRequest(BaseModel):
+    video_url: str
 
 
 # Health check endpoint
@@ -46,13 +53,39 @@ def health_check():
 # Ask question endpoint
 @app.post("/ask")
 def ask(request: QuestionRequest):
-    result = ask_question(request.question)
+    try:
+        result = ask_question(
+            request.question,
+            video_id=request.video_id
+        )
 
-    return {
-        "question": result["question"],
-        "answer": result["answer"],
-        "sources": result["sources"]
-    }
+        return {
+            "question": result["question"],
+            "answer": result["answer"],
+            "sources": result["sources"]
+        }
+
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+# Ingest YouTube video endpoint
+@app.post("/ingest")
+def ingest_video(request: IngestionRequest):
+    if not request.video_url.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="YouTube URL cannot be empty."
+        )
+
+    try:
+        return ingest_youtube_video(request.video_url)
+
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    except RuntimeError as error:
+        raise HTTPException(status_code=502, detail=str(error))
 
 
 # Serve frontend (keep this LAST)
